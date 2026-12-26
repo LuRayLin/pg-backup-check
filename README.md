@@ -70,3 +70,10 @@ python check_backups.py
 - backup_good.sql → OK: все суммы совпадают;
 - backup_truncated.sql → РАСХОЖДЕНИЕ: заказов 0, ожидалось 100;
 - backup_missing_item.sql → Заказ 50: факт 180.00, эталон 300.00.
+
+## Состав заказа 50
+docker exec pg-lab psql -U postgres -d shop -c "SELECT order_id, product, price, quantity, price*quantity AS sum FROM order_items WHERE order_id = 50;"
+‌
+• Product_1: 60.00 × 2 = 120.00
+• Product_2: 60.00 × 3 = 180.00
+• Итого (эталон): 300.00
