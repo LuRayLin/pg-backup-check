@@ -17,9 +17,19 @@
 - Python 3.10 или новее.
 - Терминал PowerShell (все команды выполняются в нём).
 
+## Клонирование репозитория
+```powershell
+git clone https://github.com/LuRayLin/pg-backup-check.git
+cd pg-backup-check
+```
+
 ## Запуск PostgreSQL в Docker
 ```powershell
 docker run --name pg-lab -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d postgres:16
+```
+Проверка:
+```powershell
+docker ps
 ```
 
 ## Создание тестовых данных
@@ -28,7 +38,7 @@ docker run --name pg-lab -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d postgres:
 docker exec -it pg-lab psql -U postgres
 ```
 
-SQL-команды (сценарий также сохранен в init.sql):
+SQL-команды (сценарий также сохранен в `init.sql`):
 ```sql
 CREATE DATABASE shop;
 \c shop
@@ -90,7 +100,13 @@ python check_backups.py
 ## Состав заказа 50
 ```powershell
 docker exec pg-lab psql -U postgres -d shop -c "SELECT order_id, product, price, quantity, price*quantity AS sum FROM order_items WHERE order_id = 50;"
-‌```
+‌
 - Product_1: 60.00 × 2 = 120.00
 - Product_2: 60.00 × 3 = 180.00
 - Итого (эталон): 300.00
+
+## Примечания
+
+- Дополнительные библиотеки Python не требуются — используется стандартная библиотека (`subprocess`, `csv`, `time`).
+- `reference.csv` создаётся заново командой из раздела «Эталон».
+- PowerShell сохраняет файл в кодировке UTF-16, поэтому в скрипте чтение `reference.csv` идёт с `encoding="utf-16"`.
