@@ -106,7 +106,6 @@ docker exec pg-lab psql -U postgres -d shop -c "SELECT order_id, product, price,
 - Итого (эталон): 300.00
 
 ## Примечания
-
 - Дополнительные библиотеки Python не требуются — используется стандартная библиотека (`subprocess`, `csv`, `time`).
 - `reference.csv` создаётся заново командой из раздела «Эталон».
 - PowerShell сохраняет файл в кодировке UTF-16, поэтому в скрипте чтение `reference.csv` идёт с `encoding="utf-16"`.
