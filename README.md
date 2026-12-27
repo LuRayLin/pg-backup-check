@@ -101,11 +101,13 @@ python check_backups.py
 ```powershell
 docker exec pg-lab psql -U postgres -d shop -c "SELECT order_id, product, price, quantity, price*quantity AS sum FROM order_items WHERE order_id = 50;"
 ‌```
+
 - Product_1: 60.00 × 2 = 120.00
 - Product_2: 60.00 × 3 = 180.00
 - Итого (эталон): 300.00
 
 ## Примечания
+
 - Дополнительные библиотеки Python не требуются — используется стандартная библиотека (`subprocess`, `csv`, `time`).
 - `reference.csv` создаётся заново командой из раздела «Эталон».
 - PowerShell сохраняет файл в кодировке UTF-16, поэтому в скрипте чтение `reference.csv` идёт с `encoding="utf-16"`.
